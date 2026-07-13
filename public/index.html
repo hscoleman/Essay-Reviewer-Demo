@@ -356,6 +356,7 @@ button.mg-link {
       <div class="mg-actions">
         <button id="mgRunBtn" class="mg-btn">Review essay</button>
         <button id="mgSampleBtn" class="mg-link">Use a sample paragraph</button>
+        <button id="mgClearBtn" class="mg-link">Clear text</button>
         <span id="mgStatus" class="mg-status"></span>
       </div>
       <div id="mgError" class="mg-error"></div>
@@ -424,6 +425,7 @@ Output ONLY valid JSON, no preamble or markdown fences:
   const manuscriptTextEl = document.getElementById('mgManuscriptText');
   const runBtn = document.getElementById('mgRunBtn');
   const sampleBtn = document.getElementById('mgSampleBtn');
+  const clearBtn = document.getElementById('mgClearBtn');
   const statusEl = document.getElementById('mgStatus');
   const cardsEl = document.getElementById('mgCards');
   const emptyStateEl = document.getElementById('mgEmptyState');
@@ -435,6 +437,26 @@ Output ONLY valid JSON, no preamble or markdown fences:
   sampleBtn.addEventListener('click', () => {
     inputEl.value = SAMPLE;
   });
+
+  function resetReview() {
+    inputEl.value = '';
+    inputEl.dataset.raw = '';
+    inputEl.style.display = 'block';
+    manuscriptTextEl.style.display = 'none';
+    manuscriptTextEl.textContent = '';
+
+    cardsEl.innerHTML = '';
+    verdictEl.innerHTML = '';
+    errorEl.textContent = '';
+    statusEl.textContent = '';
+    emptyStateEl.style.display = 'block';
+    footnoteCounter = 0;
+    runBtn.disabled = false;
+
+    inputEl.focus();
+  }
+
+  clearBtn.addEventListener('click', resetReview);
 
   function parseJsonResponse(text) {
     let cleaned = text.trim();
@@ -488,7 +510,6 @@ Output ONLY valid JSON, no preamble or markdown fences:
   function highlightIssueInManuscript(essayText, issue, color) {
     const loc = (issue.location || '').trim();
     if (!loc) return;
-    // try direct match first, then fall back to first few words
     let matchStr = null;
     if (manuscriptTextEl.innerHTML.includes(escapeHtml(loc))) {
       matchStr = loc;
