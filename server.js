@@ -36,6 +36,7 @@ app.post('/api/agent', async (req, res) => {
         model: MODEL,
         max_tokens: max_tokens || 1024,
         system,
+        thinking: { type: 'disabled' },
         messages: [{ role: 'user', content }],
       }),
     });
