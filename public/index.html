@@ -1,0 +1,650 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --paper: #EFEAE0;
+  --paper-raised: #F7F4EC;
+  --ink: #23241F;
+  --pencil: #6B6558;
+  --rule: #D6CFBC;
+  --structure: #3B5BA0;
+  --evidence: #3F7D5C;
+  --style-c: #7A5C99;
+  --counter: #B23A2F;
+  --gold: #B5891A;
+}
+
+* { box-sizing: border-box; }
+
+.mg-root {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  padding: 40px 32px 64px;
+  min-height: 100%;
+}
+
+.mg-header {
+  max-width: 1100px;
+  margin: 0 auto 36px;
+}
+
+.mg-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--pencil);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.mg-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.05;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.mg-sub {
+  font-size: 15px;
+  color: var(--pencil);
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.mg-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .mg-layout { grid-template-columns: 1fr; }
+}
+
+.mg-manuscript {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 28px 30px;
+  box-shadow: 0 1px 0 var(--rule);
+  position: relative;
+}
+
+.mg-manuscript::before {
+  content: '';
+  position: absolute;
+  left: 52px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(178, 58, 47, 0.18);
+}
+
+textarea.mg-input {
+  width: 100%;
+  min-height: 320px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  padding-left: 24px;
+}
+
+textarea.mg-input::placeholder { color: #A39C88; }
+
+.mg-manuscript-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 15px;
+  line-height: 1.85;
+  padding-left: 24px;
+  white-space: pre-wrap;
+}
+
+.mg-manuscript-text mark {
+  background: transparent;
+  border-bottom: 2px solid currentColor;
+  padding: 0 1px;
+  font-weight: 700;
+}
+
+.mg-manuscript-text sup {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  margin-left: 1px;
+}
+
+.mg-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-left: 24px;
+}
+
+button.mg-btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--ink);
+  color: var(--paper-raised);
+  border: none;
+  border-radius: 2px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+button.mg-btn:hover { opacity: 0.85; }
+button.mg-btn:disabled { opacity: 0.4; cursor: default; }
+
+button.mg-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--pencil);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mg-status {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: var(--pencil);
+}
+
+.mg-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mg-margin-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pencil);
+  margin-bottom: 2px;
+}
+
+.mg-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--card-color, var(--pencil));
+  border-radius: 2px;
+  padding: 16px 18px;
+  opacity: 0;
+  transform: translateX(10px);
+  animation: mgSlideIn 0.45s ease forwards;
+}
+
+@keyframes mgSlideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mg-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.mg-card-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--card-color, var(--ink));
+  text-transform: capitalize;
+}
+
+.mg-card-score {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: var(--pencil);
+}
+
+.mg-card-summary {
+  font-size: 13px;
+  color: var(--pencil);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.mg-issue {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 8px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.mg-issue sup {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--card-color, var(--pencil));
+}
+
+.mg-issue b { font-weight: 600; }
+.mg-issue .fix { color: var(--pencil); display: block; margin-top: 2px; }
+
+.mg-empty {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: #A39C88;
+  border: 1px dashed var(--rule);
+  border-radius: 2px;
+  padding: 16px 18px;
+}
+
+.mg-verdict {
+  max-width: 1100px;
+  margin: 30px auto 0;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 30px 32px;
+  opacity: 0;
+  transform: scale(0.98);
+  animation: mgStamp 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.1) forwards;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 28px;
+}
+
+@keyframes mgStamp {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 640px) {
+  .mg-verdict { grid-template-columns: 1fr; }
+}
+
+.mg-score-block {
+  border: 2px solid var(--gold);
+  border-radius: 2px;
+  text-align: center;
+  padding: 16px 8px;
+  align-self: start;
+}
+
+.mg-score-num {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.mg-score-den {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--pencil);
+  margin-top: 4px;
+}
+
+.mg-verdict h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.mg-verdict p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.mg-strengths {
+  font-size: 13px;
+  color: #3F7D5C;
+  margin-bottom: 16px;
+}
+
+.mg-priority {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.mg-priority b { font-weight: 600; }
+.mg-priority .why { color: var(--pencil); }
+.mg-priority .flags {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.mg-error {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: var(--counter);
+  margin-top: 10px;
+}
+</style>
+
+<div class="mg-root">
+  <div class="mg-header">
+    <div class="mg-eyebrow">Marginalia — Multi-Agent Essay Review</div>
+    <h1 class="mg-title">Paste an essay.<br/>Four readers annotate it.</h1>
+    <p class="mg-sub">Structure, evidence, style, and counterargument agents read independently, then a fifth agent synthesizes their notes into one verdict.</p>
+  </div>
+
+  <div class="mg-layout">
+    <div class="mg-manuscript">
+      <textarea id="mgInput" class="mg-input" placeholder="Paste your essay here..."></textarea>
+      <div id="mgManuscriptText" class="mg-manuscript-text" style="display:none;"></div>
+      <div class="mg-actions">
+        <button id="mgRunBtn" class="mg-btn">Review essay</button>
+        <button id="mgSampleBtn" class="mg-link">Use a sample paragraph</button>
+        <span id="mgStatus" class="mg-status"></span>
+      </div>
+      <div id="mgError" class="mg-error"></div>
+    </div>
+
+    <div class="mg-margin">
+      <div class="mg-margin-label">Margin notes</div>
+      <div id="mgCards"></div>
+      <div id="mgEmptyState" class="mg-empty">Notes will appear here as each reader finishes.</div>
+    </div>
+  </div>
+
+  <div id="mgVerdict"></div>
+</div>
+
+<script>
+(function () {
+  const AGENT_META = {
+    structure: { color: 'var(--structure)', label: 'Structure' },
+    evidence: { color: 'var(--evidence)', label: 'Evidence & Citation' },
+    style: { color: 'var(--style-c)', label: 'Style' },
+    counterargument: { color: 'var(--counter)', label: 'Counterargument' },
+  };
+
+  const PROMPTS = {
+    structure: `You are an essay structure reviewer. You evaluate ONLY the logical architecture of an essay — not grammar, not citations, not word choice.
+
+Evaluate: thesis clarity, whether each paragraph advances the argument, logical transitions, and whether the conclusion follows from the body.
+
+Output ONLY valid JSON, no preamble or markdown fences:
+{"score": <1-10>, "issues": [{"issue": "...", "location": "...", "suggested_fix": "..."}], "summary": "..."}
+Limit to 3 issues max.`,
+    evidence: `You are a citation and evidence reviewer. You evaluate ONLY whether claims are properly supported — not structure, not style.
+
+Evaluate: whether claims have sources, whether quotes support the point being made, plausible misattribution, over-reliance on one source.
+
+Output ONLY valid JSON, no preamble or markdown fences:
+{"score": <1-10>, "issues": [{"issue": "...", "location": "...", "suggested_fix": "..."}], "summary": "..."}
+Limit to 3 issues max.`,
+    style: `You are a sentence-level style reviewer. You evaluate ONLY clarity and prose quality — not argument structure, not citations.
+
+Evaluate: overly long or tangled sentences, repetitive phrasing, unnecessary passive voice, tone inconsistency.
+
+Output ONLY valid JSON, no preamble or markdown fences:
+{"score": <1-10>, "issues": [{"issue": "...", "location": "...", "suggested_fix": "..."}], "summary": "..."}
+Limit to 3 issues max.`,
+    counterargument: `You are a counterargument reviewer. You evaluate ONLY how well the essay engages opposing views — not structure, citations, or style.
+
+Evaluate: whether the strongest opposing view is acknowledged, whether objections are addressed with reasoning, and obvious unaddressed counterarguments.
+
+Output ONLY valid JSON, no preamble or markdown fences:
+{"score": <1-10>, "issues": [{"issue": "...", "location": "...", "suggested_fix": "..."}], "summary": "..."}
+Limit to 3 issues max.`,
+  };
+
+  const SYNTHESIS_PROMPT = `You are the final reviewer, synthesizing feedback from four specialist reviewers (structure, evidence, style, counterargument) into one prioritized report for the essay's author.
+
+Identify the 3-4 issues that matter most overall, note overlap where multiple reviewers flagged the same passage, and give one holistic score. Tone: supportive but honest writing coach.
+
+Output ONLY valid JSON, no preamble or markdown fences:
+{"overall_score": <1-10>, "top_priorities": [{"issue": "...", "why_it_matters": "...", "suggested_fix": "...", "flagged_by": ["..."]}], "strengths": ["..."], "overall_summary": "..."}`;
+
+  const SAMPLE = `Privacy is often treated as a personal preference rather than a public good, but this framing understates what is actually at stake. When individuals lack meaningful control over their data, the harm rarely stays contained to them alone; patterns extracted from one person's behavior are used to model and predict the behavior of others who never consented to anything. Critics argue that people freely agree to terms of service, so any resulting harm is self-inflicted. This overlooks how consent operates under conditions of near-total market concentration, where refusing a platform often means refusing participation in ordinary civic and economic life. Meaningful privacy protection therefore has to be treated as infrastructure, not as an individual choice.`;
+
+  const inputEl = document.getElementById('mgInput');
+  const manuscriptTextEl = document.getElementById('mgManuscriptText');
+  const runBtn = document.getElementById('mgRunBtn');
+  const sampleBtn = document.getElementById('mgSampleBtn');
+  const statusEl = document.getElementById('mgStatus');
+  const cardsEl = document.getElementById('mgCards');
+  const emptyStateEl = document.getElementById('mgEmptyState');
+  const verdictEl = document.getElementById('mgVerdict');
+  const errorEl = document.getElementById('mgError');
+
+  let footnoteCounter = 0;
+
+  sampleBtn.addEventListener('click', () => {
+    inputEl.value = SAMPLE;
+  });
+
+  function parseJsonResponse(text) {
+    let cleaned = text.trim();
+    if (cleaned.startsWith('```')) {
+      cleaned = cleaned.split('```')[1];
+      if (cleaned.startsWith('json')) cleaned = cleaned.slice(4);
+    }
+    return JSON.parse(cleaned.trim());
+  }
+
+  async function callAgent(systemPrompt, essayText, maxTokens) {
+    let response;
+    try {
+      response = await fetch('/api/agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system: systemPrompt,
+          content: essayText,
+          max_tokens: maxTokens || 1024,
+        }),
+      });
+    } catch (networkErr) {
+      throw new Error('Network error reaching server: ' + networkErr.message);
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (parseErr) {
+      throw new Error('HTTP ' + response.status + ': response was not valid JSON');
+    }
+
+    if (data.error) {
+      throw new Error('API error: ' + (data.error.message || JSON.stringify(data.error)));
+    }
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status + ': ' + JSON.stringify(data).slice(0, 200));
+    }
+
+    const textBlock = (data.content || []).find(b => b.type === 'text');
+    if (!textBlock) throw new Error('No text block in response: ' + JSON.stringify(data).slice(0, 200));
+
+    try {
+      return parseJsonResponse(textBlock.text);
+    } catch (jsonErr) {
+      throw new Error('Agent did not return valid JSON: ' + textBlock.text.slice(0, 150));
+    }
+  }
+
+  function highlightIssueInManuscript(essayText, issue, color) {
+    const loc = (issue.location || '').trim();
+    if (!loc) return;
+    // try direct match first, then fall back to first few words
+    let matchStr = null;
+    if (manuscriptTextEl.innerHTML.includes(escapeHtml(loc))) {
+      matchStr = loc;
+    } else {
+      const words = loc.split(/\s+/).slice(0, 5).join(' ');
+      if (words.length > 6 && manuscriptTextEl.innerHTML.includes(escapeHtml(words))) {
+        matchStr = words;
+      }
+    }
+    if (!matchStr) return;
+    footnoteCounter += 1;
+    const escaped = escapeHtml(matchStr);
+    const replacement = `<mark style="color:${color};border-color:${color};">${escaped}<sup style="color:${color};">${footnoteCounter}</sup></mark>`;
+    manuscriptTextEl.innerHTML = manuscriptTextEl.innerHTML.replace(escaped, replacement);
+    return footnoteCounter;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderCard(name, result) {
+    const meta = AGENT_META[name];
+    const card = document.createElement('div');
+    card.className = 'mg-card';
+    card.style.setProperty('--card-color', meta.color);
+
+    let issuesHtml = '';
+    if (result.issues && result.issues.length) {
+      issuesHtml = result.issues.map(issue => {
+        const num = highlightIssueInManuscript(escapeHtml(inputEl.dataset.raw || ''), issue, meta.color) || '';
+        const supHtml = num ? `<sup>${num}</sup>` : '';
+        return `<div class="mg-issue">${supHtml}<b>${escapeHtml(issue.issue)}</b><span class="fix">${escapeHtml(issue.suggested_fix)}</span></div>`;
+      }).join('');
+    } else {
+      issuesHtml = `<div class="mg-issue" style="padding-left:0;">No issues flagged.</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="mg-card-head">
+        <span class="mg-card-name">${meta.label}</span>
+        <span class="mg-card-score">${result.score ?? '—'}/10</span>
+      </div>
+      <div class="mg-card-summary">${escapeHtml(result.summary || '')}</div>
+      ${issuesHtml}
+    `;
+    cardsEl.appendChild(card);
+  }
+
+  function renderErrorCard(name, message) {
+    const meta = AGENT_META[name];
+    const card = document.createElement('div');
+    card.className = 'mg-card';
+    card.style.setProperty('--card-color', meta.color);
+    card.innerHTML = `
+      <div class="mg-card-head">
+        <span class="mg-card-name">${meta.label}</span>
+        <span class="mg-card-score" style="color:var(--counter);">failed</span>
+      </div>
+      <div class="mg-card-summary" style="color:var(--counter);">${escapeHtml(message)}</div>
+    `;
+    cardsEl.appendChild(card);
+  }
+
+  function renderVerdict(synthesis) {
+    const priorities = (synthesis.top_priorities || []).map(p => `
+      <div class="mg-priority">
+        <b>${escapeHtml(p.issue)}</b>
+        <div class="why">${escapeHtml(p.why_it_matters)}</div>
+        <div>${escapeHtml(p.suggested_fix)}</div>
+        <div class="flags">flagged by: ${(p.flagged_by || []).join(', ')}</div>
+      </div>
+    `).join('');
+
+    const strengths = (synthesis.strengths || []).map(s => `+ ${escapeHtml(s)}`).join('<br/>');
+
+    verdictEl.innerHTML = `
+      <div class="mg-verdict">
+        <div class="mg-score-block">
+          <div class="mg-score-num">${synthesis.overall_score}</div>
+          <div class="mg-score-den">OUT OF 10</div>
+        </div>
+        <div>
+          <h3>Verdict</h3>
+          <p>${escapeHtml(synthesis.overall_summary || '')}</p>
+          ${strengths ? `<div class="mg-strengths">${strengths}</div>` : ''}
+          ${priorities}
+        </div>
+      </div>
+    `;
+  }
+
+  async function runReview() {
+    const essayText = inputEl.value.trim();
+    if (!essayText) return;
+
+    errorEl.textContent = '';
+    verdictEl.innerHTML = '';
+    cardsEl.innerHTML = '';
+    footnoteCounter = 0;
+    emptyStateEl.style.display = 'none';
+    runBtn.disabled = true;
+    statusEl.textContent = 'Reading essay...';
+
+    inputEl.style.display = 'none';
+    manuscriptTextEl.style.display = 'block';
+    manuscriptTextEl.textContent = essayText;
+    inputEl.dataset.raw = essayText;
+
+    const names = Object.keys(PROMPTS);
+    const results = {};
+    const errors = [];
+    let completed = 0;
+
+    const calls = names.map(name =>
+      callAgent(PROMPTS[name], essayText)
+        .then(result => {
+          results[name] = result;
+          completed += 1;
+          statusEl.textContent = `${completed}/4 readers finished...`;
+          renderCard(name, result);
+        })
+        .catch(err => {
+          completed += 1;
+          statusEl.textContent = `${completed}/4 readers finished...`;
+          errors.push(`${name}: ${err.message}`);
+          console.error(name, err);
+          renderErrorCard(name, err.message);
+        })
+    );
+
+    await Promise.all(calls);
+
+    if (Object.keys(results).length === 0) {
+      errorEl.innerHTML = 'All readers failed. Details:<br/>' + errors.map(escapeHtml).join('<br/>');
+      statusEl.textContent = '';
+      runBtn.disabled = false;
+      return;
+    }
+
+    statusEl.textContent = 'Synthesizing verdict...';
+    try {
+      const reviewerArray = Object.keys(results).map(name => ({ reviewer: name, ...results[name] }));
+      const synthesis = await callAgent(SYNTHESIS_PROMPT, JSON.stringify(reviewerArray), 1500);
+      renderVerdict(synthesis);
+      statusEl.textContent = 'Done.';
+    } catch (err) {
+      errorEl.textContent = 'Synthesis failed: ' + err.message;
+      statusEl.textContent = '';
+    }
+
+    runBtn.disabled = false;
+  }
+
+  runBtn.addEventListener('click', runReview);
+})();
+</script>
