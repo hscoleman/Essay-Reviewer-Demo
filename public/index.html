@@ -476,7 +476,7 @@ Output ONLY valid JSON, no preamble or markdown fences:
         body: JSON.stringify({
           system: systemPrompt,
           content: essayText,
-          max_tokens: maxTokens || 1024,
+          max_tokens: maxTokens || 2048,
         }),
       });
     } catch (networkErr) {
@@ -655,7 +655,7 @@ Output ONLY valid JSON, no preamble or markdown fences:
     statusEl.textContent = 'Synthesizing verdict...';
     try {
       const reviewerArray = Object.keys(results).map(name => ({ reviewer: name, ...results[name] }));
-      const synthesis = await callAgent(SYNTHESIS_PROMPT, JSON.stringify(reviewerArray), 1500);
+      const synthesis = await callAgent(SYNTHESIS_PROMPT, JSON.stringify(reviewerArray), 3000);
       renderVerdict(synthesis);
       statusEl.textContent = 'Done.';
     } catch (err) {
